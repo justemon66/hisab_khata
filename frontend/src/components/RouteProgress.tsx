@@ -23,12 +23,17 @@ export function RouteProgress() {
   const lastRouteRef = useRef(routeKey);
 
   const start = () => {
-    if (timerRef.current) {
-      window.clearTimeout(timerRef.current);
-      timerRef.current = null;
-    }
-    setVisible(true);
-    setActive(true);
+    // Defer state updates: history.pushState/replaceState can be invoked by
+    // React/Next internals during an insertion-effect phase, where sync
+    // setState triggers "useInsertionEffect must not schedule updates".
+    queueMicrotask(() => {
+      if (timerRef.current) {
+        window.clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+      setVisible(true);
+      setActive(true);
+    });
   };
 
   useEffect(() => {

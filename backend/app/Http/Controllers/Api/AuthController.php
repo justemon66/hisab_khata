@@ -34,7 +34,7 @@ class AuthController extends Controller
 
         if (! $user || ! Hash::check($credentials['password'], $user->password)) {
             throw ValidationException::withMessages([
-                'login' => ['These credentials do not match our records.'],
+                'login' => ['লগইন তথ্য সঠিক নয়।'],
             ]);
         }
 
@@ -73,7 +73,7 @@ class AuthController extends Controller
         Password::sendResetLink($request->only('email'));
 
         return response()->json([
-            'message' => 'If that email exists, a reset link has been sent.',
+            'message' => 'এই ইমেইল ঠিকানা নিবন্ধিত থাকলে পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে।',
         ]);
     }
 
@@ -105,13 +105,21 @@ class AuthController extends Controller
         );
 
         if ($status !== Password::PASSWORD_RESET) {
+            $message = $status === Password::INVALID_TOKEN
+                ? 'পাসওয়ার্ড রিসেট টোকেনটি সঠিক নয় বা মেয়াদ শেষ হয়ে গেছে।'
+                : ($status === Password::INVALID_USER
+                    ? 'এই ইমেইল দিয়ে কোনো অ্যাকাউন্ট পাওয়া যায়নি।'
+                    : ($status === Password::RESET_THROTTLED
+                        ? 'অনুগ্রহ করে একটু পরে আবার চেষ্টা করুন।'
+                        : 'পাসওয়ার্ড রিসেট করা যায়নি।'));
+
             throw ValidationException::withMessages([
-                'email' => [__($status)],
+                'email' => [$message],
             ]);
         }
 
         return response()->json([
-            'message' => __($status),
+            'message' => 'পাসওয়ার্ড সফলভাবে রিসেট হয়েছে।',
         ]);
     }
 }

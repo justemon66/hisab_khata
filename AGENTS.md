@@ -59,7 +59,8 @@ Concrete rulings:
 
 ## Communication rule
 - Chat with the user in the language they used.
-- Code identifiers follow existing project language (English). User-facing UI copy currently uses English; keep it consistent unless the user requests otherwise.
+- Code identifiers follow existing project language (English).
+- **User-facing UI text is Bangla (Bengali).** Keep all user-visible copy (labels, buttons, messages, titles, placeholders, empty/error/success states) in Bangla unless the user requests otherwise.
 - When reporting completion, be specific: list files changed and actual verification commands/results.
 
 ## Core development principles

@@ -47,7 +47,7 @@ export default function LoginForm() {
       router.replace("/dashboard");
       router.refresh();
     } catch (err) {
-      setError(getErrorMessage(err, "Login failed. Please check your details."));
+      setError(getErrorMessage(err, "লগইন করা যায়নি। তথ্যগুলো যাচাই করুন।"));
     } finally {
       setLoading(false);
     }
@@ -58,7 +58,7 @@ export default function LoginForm() {
       <div className="app-shell flex min-h-screen items-center justify-center px-4">
         <div className="card-surface w-full max-w-sm px-6 py-8 text-center">
           <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-2 border-[#3a3d43] border-t-[#00b24b]" />
-          <p className="text-sm font-medium text-[#9aa1b1]">Loading...</p>
+          <p className="text-sm font-medium text-[#9aa1b1]">লোড হচ্ছে...</p>
         </div>
       </div>
     );
@@ -66,20 +66,20 @@ export default function LoginForm() {
 
   return (
     <AuthCard
-      title="Welcome back"
-      subtitle="Sign in to manage your ledger, balances, and dues."
+      title="স্বাগতম"
+      subtitle="আপনার হিসাব, ব্যালেন্স ও বকেয়া পরিচালনা করতে সাইন ইন করুন।"
       footer={
         <p>
-          Forgot your password?{" "}
+          পাসওয়ার্ড ভুলে গেছেন?{" "}
           <Link href="/forgot-password" className="font-semibold text-[#7de3a7] hover:text-[#a4eec0]">
-            Reset it
+            রিসেট করুন
           </Link>
         </p>
       }
     >
       <form onSubmit={onSubmit} className="space-y-5">
         <div>
-          <label htmlFor="login" className="label">Username</label>
+          <label htmlFor="login" className="label">ইউজারনেম</label>
           <input
             ref={loginRef}
             id="login"
@@ -87,7 +87,7 @@ export default function LoginForm() {
             type="text"
             autoComplete="username"
             className="input-field"
-            placeholder="Enter your username"
+            placeholder="আপনার ইউজারনেম লিখুন"
             value={loginValue}
             onChange={(e) => setLoginValue(e.target.value)}
             required
@@ -97,9 +97,9 @@ export default function LoginForm() {
 
         <div>
           <div className="mb-2 flex items-center justify-between gap-3">
-            <label htmlFor="password" className="label mb-0">Password</label>
+            <label htmlFor="password" className="label mb-0">পাসওয়ার্ড</label>
             <Link href="/forgot-password" className="text-xs font-medium text-[#9aa1b1] hover:text-[#f0f2f5]">
-              Forgot password?
+              পাসওয়ার্ড ভুলে গেছেন?
             </Link>
           </div>
           <div className="relative">
@@ -109,7 +109,7 @@ export default function LoginForm() {
               type={showPassword ? "text" : "password"}
               autoComplete="current-password"
               className="input-field pr-11"
-              placeholder="Enter your password"
+              placeholder="আপনার পাসওয়ার্ড লিখুন"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
@@ -119,10 +119,10 @@ export default function LoginForm() {
               type="button"
               onClick={() => setShowPassword((v) => !v)}
               className="absolute right-2 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-[#9aa1b1] transition-colors hover:bg-[#2a2d33] hover:text-[#f0f2f5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(0,178,75,0.45)] disabled:opacity-60"
-              aria-label={showPassword ? "Hide password" : "Show password"}
+              aria-label={showPassword ? "পাসওয়ার্ড লুকান" : "পাসওয়ার্ড দেখুন"}
               aria-pressed={showPassword}
               disabled={loading}
-              title={showPassword ? "Hide password" : "Show password"}
+              title={showPassword ? "পাসওয়ার্ড লুকান" : "পাসওয়ার্ড দেখুন"}
             >
               {showPassword ? (
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
@@ -144,7 +144,7 @@ export default function LoginForm() {
         {error ? <p className="field-error" role="alert">{error}</p> : null}
 
         <button type="submit" className="btn-primary w-full" disabled={loading}>
-          {loading ? "Signing in..." : "Sign in"}
+          {loading ? "সাইন ইন হচ্ছে..." : "সাইন ইন"}
         </button>
       </form>
     </AuthCard>

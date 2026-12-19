@@ -26,11 +26,11 @@ function ResetPasswordForm() {
     setMessage(null);
 
     if (!token) {
-      setError("This reset link is invalid or incomplete. Please request a new one.");
+      setError("এই রিসেট লিংকটি সঠিক বা সম্পূর্ণ নয়। নতুন লিংক অনুরোধ করুন।");
       return;
     }
     if (password !== passwordConfirmation) {
-      setError("Passwords do not match.");
+      setError("পাসওয়ার্ড দুটি মিলছে না।");
       return;
     }
 
@@ -42,30 +42,29 @@ function ResetPasswordForm() {
         password,
         password_confirmation: passwordConfirmation,
       });
-      setMessage(res || "Password reset successful. You can now sign in.");
+      setMessage(res || "পাসওয়ার্ড সফলভাবে রিসেট হয়েছে। এখন সাইন ইন করতে পারবেন।");
       setTimeout(() => router.replace("/login"), 1200);
     } catch (err) {
-      setError(getErrorMessage(err, "Could not reset password. The link may be invalid or expired."));
+      setError(getErrorMessage(err, "পাসওয়ার্ড রিসেট করা যায়নি। লিংকটি অবৈধ বা মেয়াদোত্তীর্ণ হতে পারে।"));
       setLoading(false);
     }
   }
 
   return (
     <AuthCard
-      title="Set a new password"
-      subtitle="Choose a strong new password for your Hisab Khata account."
+      title="নতুন পাসওয়ার্ড সেট করুন"
+      subtitle="আপনার হিসাব খাতা অ্যাকাউন্টের জন্য একটি শক্তিশালী নতুন পাসওয়ার্ড দিন।"
       footer={
         <p>
-          Back to{" "}
           <Link href="/login" className="font-semibold text-[#7de3a7] hover:text-[#a4eec0]">
-            sign in
+            সাইন ইন পেজে ফিরে যান
           </Link>
         </p>
       }
     >
       <form onSubmit={onSubmit} className="space-y-5">
         <div>
-          <label htmlFor="email" className="label">Email address</label>
+          <label htmlFor="email" className="label">ইমেইল ঠিকানা</label>
           <input
             id="email"
             name="email"
@@ -81,14 +80,14 @@ function ResetPasswordForm() {
         </div>
 
         <div>
-          <label htmlFor="password" className="label">New password</label>
+          <label htmlFor="password" className="label">নতুন পাসওয়ার্ড</label>
           <input
             id="password"
             name="password"
             type="password"
             autoComplete="new-password"
             className="input-field"
-            placeholder="At least 8 characters"
+            placeholder="কমপক্ষে ৮ অক্ষর"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
@@ -98,14 +97,14 @@ function ResetPasswordForm() {
         </div>
 
         <div>
-          <label htmlFor="password_confirmation" className="label">Confirm new password</label>
+          <label htmlFor="password_confirmation" className="label">নতুন পাসওয়ার্ড নিশ্চিত করুন</label>
           <input
             id="password_confirmation"
             name="password_confirmation"
             type="password"
             autoComplete="new-password"
             className="input-field"
-            placeholder="Re-enter your new password"
+            placeholder="নতুন পাসওয়ার্ড আবার লিখুন"
             value={passwordConfirmation}
             onChange={(e) => setPasswordConfirmation(e.target.value)}
             required
@@ -114,12 +113,12 @@ function ResetPasswordForm() {
           />
         </div>
 
-        {!token ? <p className="field-error">Reset token is missing. Please use the link from your reset email.</p> : null}
+        {!token ? <p className="field-error">রিসেট টোকেন পাওয়া যায়নি। রিসেট ইমেইলের লিংকটি ব্যবহার করুন।</p> : null}
         {message ? <p className="field-success" role="status">{message}</p> : null}
         {error ? <p className="field-error" role="alert">{error}</p> : null}
 
         <button type="submit" className="btn-primary w-full" disabled={loading || !token}>
-          {loading ? "Updating password..." : "Update password"}
+          {loading ? "পাসওয়ার্ড আপডেট হচ্ছে..." : "পাসওয়ার্ড আপডেট করুন"}
         </button>
       </form>
     </AuthCard>
@@ -133,7 +132,7 @@ export default function ResetPasswordClient() {
         <div className="app-shell flex min-h-screen items-center justify-center px-4">
           <div className="card-surface w-full max-w-sm px-6 py-8 text-center">
             <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-2 border-[#3a3d43] border-t-[#00b24b]" />
-            <p className="text-sm font-medium text-[#9aa1b1]">Loading...</p>
+            <p className="text-sm font-medium text-[#9aa1b1]">লোড হচ্ছে...</p>
           </div>
         </div>
       }

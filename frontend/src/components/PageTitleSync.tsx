@@ -4,12 +4,12 @@ import { useEffect, useLayoutEffect } from "react";
 import { usePathname } from "next/navigation";
 
 const titles: Record<string, string> = {
-  "/": "Hisab Khata",
-  "/login": "Sign in | Hisab Khata",
-  "/forgot-password": "Forgot password | Hisab Khata",
-  "/reset-password": "Reset password | Hisab Khata",
-  "/dashboard": "Hisab Khata",
-  "/users": "Users | Hisab Khata",
+  "/": "হিসাব খাতা",
+  "/login": "সাইন ইন | হিসাব খাতা",
+  "/forgot-password": "পাসওয়ার্ড ভুলে গেছেন | হিসাব খাতা",
+  "/reset-password": "পাসওয়ার্ড রিসেট | হিসাব খাতা",
+  "/dashboard": "হিসাব খাতা",
+  "/users": "ব্যবহারকারী | হিসাব খাতা",
 };
 
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;

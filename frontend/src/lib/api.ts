@@ -74,9 +74,9 @@ export async function apiFetch<T>(path: string, options: ApiFetchOptions = {}): 
   return data as T;
 }
 
-export function getErrorMessage(error: unknown, fallback = "Something went wrong. Please try again."): string {
+export function getErrorMessage(error: unknown, fallback = "কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।"): string {
   if (error && typeof error === "object" && "message" in error && typeof (error as { message?: unknown }).message === "string") {
     return (error as { message: string }).message;
   }
-  return fallback;
+  return fallback || "কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।";
 }

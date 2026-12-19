@@ -21,8 +21,8 @@ export function ConfirmDialog({
   title,
   message,
   detail,
-  confirmLabel = "Confirm",
-  cancelLabel = "Cancel",
+  confirmLabel = "নিশ্চিত করুন",
+  cancelLabel = "বাতিল",
   tone = "primary",
   busy = false,
   error,
@@ -53,7 +53,7 @@ export function ConfirmDialog({
       <button
         type="button"
         className="absolute inset-0 bg-[rgba(8,9,10,0.72)] backdrop-blur-[2px]"
-        aria-label="Close dialog"
+        aria-label="ডায়ালগ বন্ধ করুন"
         onClick={() => !busy && onCancel()}
         tabIndex={-1}
       />
@@ -82,7 +82,7 @@ export function ConfirmDialog({
             )}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-semibold tracking-[0.14em] text-[#8f97a5] uppercase">Confirmation</p>
+            <p className="text-xs font-semibold tracking-[0.14em] text-[#8f97a5] uppercase">নিশ্চিতকরণ</p>
             <h2 id="confirm-dialog-title" className="mt-2 text-xl font-bold tracking-tight text-[#f0f2f5]">
               {title}
             </h2>
@@ -110,7 +110,7 @@ export function ConfirmDialog({
             disabled={busy}
             aria-busy={busy}
           >
-            {busy ? "Please wait..." : confirmLabel}
+            {busy ? "অপেক্ষা করুন..." : confirmLabel}
           </button>
         </div>
       </div>

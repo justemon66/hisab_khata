@@ -12,12 +12,12 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  description: "Personal and business ledger dashboard for tracking income, expenses, balances, and dues.",
+  description: "আয়, ব্যয়, ব্যালেন্স ও বকেয়া ট্র্যাক করার জন্য ব্যক্তিগত ও ব্যবসায়িক হিসাব খাতা।",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} h-full`}>
+    <html lang="bn" className={`${inter.variable} h-full`}>
       <body className="min-h-full antialiased">
         <PageTitleSync />
         <Suspense fallback={null}>

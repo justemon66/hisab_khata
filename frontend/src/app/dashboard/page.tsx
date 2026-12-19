@@ -3,7 +3,7 @@ import DashboardView from "@/components/DashboardView";
 
 export const metadata: Metadata = {
   // Dashboard tab shows only the project name (skips the parent template).
-  title: { absolute: "Hisab Khata" },
+  title: { absolute: "হিসাব খাতা" },
 };
 
 export default function DashboardPage() {

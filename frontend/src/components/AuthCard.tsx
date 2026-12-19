@@ -15,7 +15,7 @@ export function AuthCard({ title, subtitle, children, footer }: AuthCardProps) {
           <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#2f6a48] bg-[rgba(0,178,75,0.12)] text-lg font-extrabold text-[#7de3a7]">
             HK
           </div>
-          <p className="text-sm font-semibold tracking-[0.18em] text-[#8fd8ad] uppercase">Hisab Khata</p>
+          <p className="text-sm font-semibold tracking-[0.18em] text-[#8fd8ad] uppercase">হিসাব খাতা</p>
           <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[#f0f2f5]">{title}</h1>
           <p className="mt-2 text-sm leading-6 text-[#9aa1b1]">{subtitle}</p>
         </div>

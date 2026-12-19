@@ -34,7 +34,7 @@ export function AuthGuard({ children }: AuthGuardProps) {
       <div className="app-shell flex min-h-screen items-center justify-center px-4">
         <div className="card-surface w-full max-w-sm px-6 py-8 text-center">
           <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-2 border-[#3a3d43] border-t-[#00b24b]" />
-          <p className="text-sm font-medium text-[#9aa1b1]">Checking your session...</p>
+          <p className="text-sm font-medium text-[#9aa1b1]">সেশন যাচাই করা হচ্ছে...</p>
         </div>
       </div>
     );

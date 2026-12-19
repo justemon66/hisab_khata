@@ -12,8 +12,8 @@ export default function UsersView() {
           <DashboardShell
             user={user}
             active="users"
-            title="Users"
-            subtitle="Create, edit, and manage access for your Hisab Khata workspace."
+            title="ব্যবহারকারী"
+            subtitle="আপনার হিসাব খাতা ওয়ার্কস্পেসের ব্যবহারকারী তৈরি, সম্পাদনা ও অ্যাক্সেস পরিচালনা করুন।"
           >
             <UserManagement currentUser={user} />
           </DashboardShell>
@@ -21,12 +21,12 @@ export default function UsersView() {
           <DashboardShell
             user={user}
             active="dashboard"
-            title="Dashboard"
-            subtitle="You do not have permission to manage users."
+            title="ড্যাশবোর্ড"
+            subtitle="ব্যবহারকারী পরিচালনার অনুমতি আপনার নেই।"
           >
             <div className="card-surface p-6">
-              <p className="text-base font-semibold text-[#f0f2f5]">Access denied</p>
-              <p className="mt-2 text-sm text-[#9aa1b1]">Only a super admin can manage users.</p>
+              <p className="text-base font-semibold text-[#f0f2f5]">অ্যাক্সেস নেই</p>
+              <p className="mt-2 text-sm text-[#9aa1b1]">শুধুমাত্র সুপার অ্যাডমিন ব্যবহারকারী পরিচালনা করতে পারেন।</p>
             </div>
           </DashboardShell>
         )

@@ -4,6 +4,7 @@ namespace Tests\Feature\Auth;
 
 use App\Models\User;
 use Illuminate\Auth\Notifications\ResetPassword;
+use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
@@ -21,7 +22,7 @@ class PasswordResetTest extends TestCase
             'Origin' => 'http://localhost:3000',
             'Referer' => 'http://localhost:3000',
         ]);
-        $this->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class);
+        $this->withoutMiddleware(ValidateCsrfToken::class);
     }
 
     public function test_forgot_password_returns_generic_response_for_existing_email(): void
@@ -31,7 +32,7 @@ class PasswordResetTest extends TestCase
 
         $response = $this->postJson('/api/forgot-password', ['email' => $user->email]);
 
-        $response->assertOk()->assertJson(['message' => 'If that email exists, a reset link has been sent.']);
+        $response->assertOk()->assertJson(['message' => 'এই ইমেইল ঠিকানা নিবন্ধিত থাকলে পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে।']);
         Notification::assertSentTo($user, ResetPassword::class);
     }
 
@@ -41,7 +42,7 @@ class PasswordResetTest extends TestCase
 
         $response = $this->postJson('/api/forgot-password', ['email' => 'missing@hisabkhata.local']);
 
-        $response->assertOk()->assertJson(['message' => 'If that email exists, a reset link has been sent.']);
+        $response->assertOk()->assertJson(['message' => 'এই ইমেইল ঠিকানা নিবন্ধিত থাকলে পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে।']);
         Notification::assertNothingSent();
     }
 

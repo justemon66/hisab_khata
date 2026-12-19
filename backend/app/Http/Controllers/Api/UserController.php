@@ -73,8 +73,8 @@ class UserController extends Controller
 
             if (! $otherSuperAdmins) {
                 return response()->json([
-                    'message' => 'The last super admin role cannot be changed.',
-                    'errors' => ['role' => ['The last super admin role cannot be changed.']],
+                    'message' => 'শেষ সুপার অ্যাডমিনের ভূমিকা পরিবর্তন করা যাবে না।',
+                    'errors' => ['role' => ['শেষ সুপার অ্যাডমিনের ভূমিকা পরিবর্তন করা যাবে না।']],
                 ], 422);
             }
         }
@@ -102,8 +102,8 @@ class UserController extends Controller
     {
         if ($request->user()->id === $user->id) {
             return response()->json([
-                'message' => 'You cannot delete your own account.',
-                'errors' => ['user' => ['You cannot delete your own account.']],
+                'message' => 'আপনি নিজের অ্যাকাউন্ট মুছতে পারবেন না।',
+                'errors' => ['user' => ['আপনি নিজের অ্যাকাউন্ট মুছতে পারবেন না।']],
             ], 422);
         }
 
@@ -115,8 +115,8 @@ class UserController extends Controller
 
             if (! $otherSuperAdmins) {
                 return response()->json([
-                    'message' => 'The last super admin cannot be deleted.',
-                    'errors' => ['user' => ['The last super admin cannot be deleted.']],
+                    'message' => 'শেষ সুপার অ্যাডমিনকে মুছে ফেলা যাবে না।',
+                    'errors' => ['user' => ['শেষ সুপার অ্যাডমিনকে মুছে ফেলা যাবে না।']],
                 ], 422);
             }
         }

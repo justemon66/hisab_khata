@@ -19,10 +19,10 @@ export default function ForgotPasswordForm() {
     setLoading(true);
     try {
       const res = await requestPasswordReset(email.trim());
-      setMessage(res || "If that email exists, a reset link has been sent.");
+      setMessage(res || "এই ইমেইল ঠিকানা নিবন্ধিত থাকলে পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে।");
     } catch (err) {
       // Keep UX safe/generic; show API message only when useful.
-      setError(getErrorMessage(err, "Could not send reset link. Please try again."));
+      setError(getErrorMessage(err, "রিসেট লিংক পাঠানো যায়নি। আবার চেষ্টা করুন।"));
     } finally {
       setLoading(false);
     }
@@ -30,20 +30,20 @@ export default function ForgotPasswordForm() {
 
   return (
     <AuthCard
-      title="Reset your password"
-      subtitle="Enter your email and we’ll send a reset link if the account exists."
+      title="পাসওয়ার্ড রিসেট করুন"
+      subtitle="আপনার ইমেইল দিন। অ্যাকাউন্ট থাকলে আমরা রিসেট লিংক পাঠাব।"
       footer={
         <p>
-          Remembered it?{" "}
+          পাসওয়ার্ড মনে পড়েছে?{" "}
           <Link href="/login" className="font-semibold text-[#7de3a7] hover:text-[#a4eec0]">
-            Back to sign in
+            সাইন ইন করুন
           </Link>
         </p>
       }
     >
       <form onSubmit={onSubmit} className="space-y-5">
         <div>
-          <label htmlFor="email" className="label">Email address</label>
+          <label htmlFor="email" className="label">ইমেইল ঠিকানা</label>
           <input
             id="email"
             name="email"
@@ -62,7 +62,7 @@ export default function ForgotPasswordForm() {
         {error ? <p className="field-error" role="alert">{error}</p> : null}
 
         <button type="submit" className="btn-primary w-full" disabled={loading}>
-          {loading ? "Sending reset link..." : "Send reset link"}
+          {loading ? "লিংক পাঠানো হচ্ছে..." : "রিসেট লিংক পাঠান"}
         </button>
       </form>
     </AuthCard>
