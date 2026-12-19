@@ -25,7 +25,7 @@ Read this when touching login/logout/session flow, password reset, user roles, r
 - Roles are stored on `users.role` (currently `super_admin`, `user`). See `backend/app/Models/User.php::isSuperAdmin()`.
 - Super-admin-only API routes MUST be protected by `middleware('super_admin')` (alias registered in `backend/bootstrap/app.php`, implemented in `backend/app/Http/Middleware/EnsureSuperAdmin.php`).
 - MUST enforce authorization on the backend even if the frontend hides UI. Frontend hiding is UX only.
-- Frontend admin-only nav/pages MUST check `user.role === "super_admin"` (see `DashboardShell` and `frontend/src/app/dashboard/users/page.tsx`) but this is not sufficient alone.
+- Frontend admin-only nav/pages MUST check `user.role === "super_admin"` (see `DashboardShell` and `frontend/src/app/users/page.tsx`) but this is not sufficient alone.
 
 ## Invariants (do not break)
 - A super admin MUST NOT be able to delete their own account via user management.

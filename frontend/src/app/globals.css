@@ -81,3 +81,83 @@ button, input { font: inherit; }
 .label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 600; color: #d7dbe3; }
 .field-error { margin-top: 10px; color: #ff8b96; font-size: 13px; line-height: 1.4; }
 .field-success { margin-top: 10px; color: #7ddca2; font-size: 13px; line-height: 1.5; }
+
+/* Route change progress bar */
+.route-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.route-progress-bar {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #0075ff 0%, #00b24b 55%, #7de3a7 100%);
+  box-shadow: 0 0 12px rgba(0, 178, 75, 0.45);
+  transform-origin: left;
+  transform: scaleX(0);
+  opacity: 0;
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.route-progress-bar-visible.route-progress-bar-active {
+  opacity: 1;
+  animation: route-progress-grow 8s ease-out forwards;
+}
+
+.route-progress-bar-visible.route-progress-bar-done {
+  opacity: 0;
+  transform: scaleX(1);
+  transition: transform 120ms ease, opacity 220ms ease;
+}
+
+@keyframes route-progress-grow {
+  0% {
+    transform: scaleX(0.02);
+  }
+  20% {
+    transform: scaleX(0.25);
+  }
+  50% {
+    transform: scaleX(0.55);
+  }
+  80% {
+    transform: scaleX(0.78);
+  }
+  100% {
+    transform: scaleX(0.92);
+  }
+}
+
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  border: 1px solid rgba(255, 90, 106, 0.35);
+  border-radius: var(--radius-control);
+  background: #d94857;
+  color: #ffffff;
+  padding: 0 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 150ms ease, opacity 150ms ease;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #e15262;
+}
+
+.btn-danger:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-danger:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}

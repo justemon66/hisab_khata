@@ -28,6 +28,9 @@ Read this when changing pages, components, styling, layout, or user-facing front
 - Use `next/link` for internal navigation and `useRouter` for client redirects.
 - Show loading, empty, error, and success states for async flows (see `AuthGuard`, `UserManagement`, auth pages).
 - Disable submit/actions while requests are in-flight; prevent duplicate submits.
+- Keep the global route-change loading bar working (`frontend/src/components/RouteProgress.tsx`, mounted in `app/layout.tsx`). Internal navigations should show the top progress indicator.
+- Set page titles with a `metadata` export in a Server Component `page.tsx` (client pages must live in a separate component file). Use full title strings in each page; dashboard shows only `Hisab Khata`, other pages use `Page name | Hisab Khata`. Do not define a root `title` template — it flashes during client navigation. Keep `PageTitleSync` mounted in the root layout so the tab title is corrected before paint on route changes.
+- Use the shared `ConfirmDialog` component (`frontend/src/components/ConfirmDialog.tsx`) for destructive/important confirmations. Do not use native `window.confirm` for user-facing flows; keep copy clear and professional.
 
 ## Forms & validation
 - Use semantic labels (`<label htmlFor>`), appropriate `type`, `autoComplete`, `required`, `minLength` where relevant.

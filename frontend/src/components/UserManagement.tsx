@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { getErrorMessage } from "@/lib/api";
 import type { User } from "@/lib/auth";
 import { createUser, deleteUser, listUsers, updateUser, type UserPayload } from "@/lib/users";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 type FormState = {
   name: string;
@@ -42,6 +43,9 @@ export function UserManagement({ currentUser }: { currentUser: User }) {
   const [notice, setNotice] = useState<string | null>(null);
   const [form, setForm] = useState<FormState>(emptyForm);
   const [editingId, setEditingId] = useState<number | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<User | null>(null);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -103,17 +107,32 @@ export function UserManagement({ currentUser }: { currentUser: User }) {
     }
   }
 
-  async function onDelete(user: User) {
-    if (!confirm(`Delete ${user.name}? This cannot be undone.`)) return;
-    setError(null);
+  function askDelete(user: User) {
+    setDeleteTarget(user);
+    setDeleteError(null);
     setNotice(null);
+  }
+
+  function closeDelete() {
+    if (deleting) return;
+    setDeleteTarget(null);
+    setDeleteError(null);
+  }
+
+  async function confirmDelete() {
+    if (!deleteTarget || deleting) return;
+    setDeleting(true);
+    setDeleteError(null);
     try {
-      await deleteUser(user.id);
-      setUsers((prev) => prev.filter((u) => u.id !== user.id));
-      if (editingId === user.id) resetForm();
-      setNotice("User deleted.");
+      await deleteUser(deleteTarget.id);
+      setUsers((prev) => prev.filter((u) => u.id !== deleteTarget.id));
+      if (editingId === deleteTarget.id) resetForm();
+      setNotice(`${deleteTarget.name} was deleted successfully.`);
+      setDeleteTarget(null);
     } catch (err) {
-      setError(getErrorMessage(err, "Could not delete user."));
+      setDeleteError(getErrorMessage(err, "Could not delete user. Please try again."));
+    } finally {
+      setDeleting(false);
     }
   }
 
@@ -219,7 +238,7 @@ export function UserManagement({ currentUser }: { currentUser: User }) {
                     <td className="px-5 py-4 sm:px-6">
                       <div className="flex flex-wrap gap-2">
                         <button type="button" className="btn-secondary" onClick={() => startEdit(user)}>Edit</button>
-                        <button type="button" className="btn-secondary" onClick={() => onDelete(user)} disabled={currentUser.id === user.id}>
+                        <button type="button" className="btn-secondary" onClick={() => askDelete(user)} disabled={currentUser.id === user.id}>
                           Delete
                         </button>
                       </div>
@@ -231,6 +250,20 @@ export function UserManagement({ currentUser }: { currentUser: User }) {
           </table>
         </div>
       </section>
+
+      <ConfirmDialog
+        open={deleteTarget !== null}
+        title="Delete this user?"
+        message={`${deleteTarget?.name ?? "This user"} will lose access to Hisab Khata.`}
+        detail="This action cannot be undone. Their saved ledger activity, if any, will remain in the workspace but can no longer be accessed by this account."
+        confirmLabel="Delete user"
+        cancelLabel="Keep user"
+        tone="danger"
+        busy={deleting}
+        error={deleteError}
+        onConfirm={confirmDelete}
+        onCancel={closeDelete}
+      />
     </div>
   );
 }

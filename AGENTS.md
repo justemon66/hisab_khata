@@ -35,6 +35,7 @@
 5. **No secrets or sensitive leakage.** Do not commit `.env` secrets, do not expose passwords/tokens/internal fields, and do not weaken password-reset anti-enumeration. (See [`docs/agents/security.md`](docs/agents/security.md))
 6. **Keep changes verifiable.** Add/update tests for backend behavior changes and run the relevant verification commands before claiming completion. (See [`docs/agents/testing.md`](docs/agents/testing.md))
 7. **Schema changes require migrations + aligned code.** Update model/factory/seeder/validation/tests with the schema. (See [`docs/agents/database.md`](docs/agents/database.md))
+8. **Keep the folder structure professional and industry-standard.** Follow the conventions in [`docs/agents/workflow.md`](docs/agents/workflow.md) for every new file/folder; do not create ad-hoc or deeply nested route structures.
 
 ## Rule precedence
 When instructions conflict, follow this order (highest first):

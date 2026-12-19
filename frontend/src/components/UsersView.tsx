@@ -4,7 +4,7 @@ import { AuthGuard } from "@/components/AuthGuard";
 import { DashboardShell } from "@/components/DashboardShell";
 import { UserManagement } from "@/components/UserManagement";
 
-export default function UsersPage() {
+export default function UsersView() {
   return (
     <AuthGuard>
       {(user) =>

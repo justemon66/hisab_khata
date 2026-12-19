@@ -48,7 +48,7 @@ export function DashboardShell({
 
   const navItems: NavItem[] = [
     { label: "Dashboard", href: "/dashboard", active: active === "dashboard" },
-    { label: "Users", href: "/dashboard/users", active: active === "users", adminOnly: true },
+    { label: "Users", href: "/users", active: active === "users", adminOnly: true },
     { label: "Customers", soon: true },
     { label: "Transactions", soon: true },
     { label: "Dues", soon: true },

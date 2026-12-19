@@ -8,6 +8,33 @@ Read this when setting up, running, or changing dev/build/test workflows.
 - `docker-compose.yml` — local stack: Postgres 16, Redis 7, backend (artisan serve), frontend (next dev)
 - `DESIGN.md` — visual design reference
 
+## Project structure rules (binding)
+Keep the repository organized for a Laravel + Next.js production app. These rules apply to every new file/folder.
+
+### Repo root
+- Only top-level app folders/config that belong there: `backend/`, `frontend/`, `docker-compose.yml`, `DESIGN.md`, `docs/`, `.env.example`, `.gitignore`.
+- No stray scripts, generated files, or random folders at the root. Keep secrets only in ignored `.env` files.
+
+### Backend (`backend/`)
+- Follow Laravel's standard layout: `app/Http/Controllers/Api`, `app/Http/Middleware`, `app/Http/Requests`, `app/Models`, `app/Services` (when needed), `database/migrations`, `database/factories`, `database/seeders`, `routes/api.php`, `tests/Feature`, `tests/Unit`.
+- One controller per resource/domain (e.g. `UserController`, `AuthController`). Put multi-step business logic in `app/Services` instead of fat controllers.
+- Use Form Request classes (`app/Http/Requests`) for validation when rules grow beyond a couple of fields.
+- Tests mirror the app domain: `tests/Feature/Auth/`, `tests/Feature/UserManagementTest.php`, etc.
+
+### Frontend (`frontend/src/`)
+- `app/` contains **only** App Router route files: `layout.tsx`, `page.tsx`, `loading.tsx`, `error.tsx`, `globals.css`, and route-private folders prefixed with `_` when truly needed.
+- Routes are flat and RESTful: `/users`, not `/dashboard/users`. Use lowercase/kebab-case URL segments.
+- `page.tsx` stays thin: a Server Component that exports `metadata` and renders a component from `components/`.
+- Client-only UI lives in `components/`. Group by feature as the app grows: `components/auth/`, `components/users/`, `components/dashboard/`, `components/shared/`. Shared cross-app primitives (`AuthGuard`, `DashboardShell`, `ConfirmDialog`, `RouteProgress`, `PageTitleSync`) stay at the top of `components/` until a feature folder clearly owns them.
+- Shared client logic lives in `lib/` (`api.ts`, `auth.ts`, `users.ts`). One domain per file; no generic `utils.ts` dumping ground.
+- No ad-hoc folders (`helpers/`, `misc/`, `temp/`). No duplicate component files for the same concern. Delete dead files when a route/component moves.
+
+### When adding a feature
+- Decide its URL first, then create the matching `app/<route>/page.tsx`.
+- Put reusable UI in the right `components/` group; put API calls in `lib/<domain>.ts` through `apiFetch`.
+- Update `PageTitleSync` and navigation when routes change.
+- Run lint/build/tests, then confirm no stale folders/files remain.
+
 ## Local development (Docker, preferred)
 ```bash
 docker compose up --build
