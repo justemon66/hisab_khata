@@ -1,0 +1,3 @@
+{
+  "php.validate.executablePath": "${workspaceFolder}/.vscode/php-docker"
+}
