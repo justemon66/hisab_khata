@@ -61,7 +61,10 @@ services:
         condition: service_healthy
     command: php artisan serve --host=0.0.0.0 --port=8000
 
+  # Optional: only when you explicitly want frontend in Docker.
+  # Default workflow runs frontend directly on host: cd frontend && npm run dev
   frontend:
+    profiles: ["docker-frontend"]
     build:
       context: ./frontend
       dockerfile: Dockerfile

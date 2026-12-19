@@ -5,7 +5,7 @@ Read this when setting up, running, or changing dev/build/test workflows.
 ## Repo layout
 - `backend/` — Laravel 13 API (PHP 8.3+)
 - `frontend/` — Next.js 16 App Router (React 19, TypeScript)
-- `docker-compose.yml` — local stack: Postgres 16, Redis 7, backend (artisan serve), frontend (next dev)
+- `docker-compose.yml` — local stack: Postgres 16, Redis 7, backend (artisan serve). Frontend Docker service is optional (`docker-frontend` profile); default dev runs frontend on host.
 - `DESIGN.md` — visual design reference
 
 ## Project structure rules (binding)
@@ -35,16 +35,23 @@ Keep the repository organized for a Laravel + Next.js production app. These rule
 - Update `PageTitleSync` and navigation when routes change.
 - Run lint/build/tests, then confirm no stale folders/files remain.
 
-## Local development (Docker, preferred)
+## Local development (default / permanent)
+Backend, Postgres, and Redis run in Docker. Frontend runs directly on host (faster HMR, no Docker volume/polling overhead).
+
 ```bash
-docker compose up --build
+docker compose up -d --build
+cd frontend
+npm install
+npm run dev
 ```
-- Frontend: http://localhost:3000
-- Backend API: http://localhost:8001 (container serves port 8000)
+- Frontend (host): http://localhost:3000
+- Backend API (Docker): http://localhost:8001 (container serves port 8000)
 - Postgres: localhost:5432 (db `hisab_khata`, user `app`, password `secret` by default)
 - Redis: localhost:6380
 
-Backend container env overrides DB/Redis hosts for Docker networking. Frontend uses `NEXT_PUBLIC_API_URL=http://localhost:8001`.
+Backend container env overrides DB/Redis hosts for Docker networking. Frontend uses `NEXT_PUBLIC_API_URL=http://localhost:8001` (default in `frontend/src/lib/api.ts`).
+
+> Docker frontend service exists only as optional profile `docker-frontend` and is not the default workflow. Use it only if you explicitly need it: `docker compose --profile docker-frontend up -d frontend`.
 
 ## Common commands
 Run from repo root unless noted.

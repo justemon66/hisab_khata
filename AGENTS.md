@@ -6,7 +6,7 @@
 - **Backend:** Laravel 13 API (PHP 8.3+) in `backend/`, serving JSON under `/api/*`.
 - **Auth:** Laravel Sanctum SPA cookie/session auth (web session guard, stateful API, CSRF-protected mutating requests).
 - **Data:** PostgreSQL 16 + Redis 7 in local Docker stack; PHPUnit tests run on in-memory SQLite.
-- **Local dev:** Docker Compose (`docker-compose.yml`) runs `frontend` (http://localhost:3000) and `backend` (http://localhost:8001).
+- **Local dev:** Docker Compose runs backend/postgres/redis; frontend runs directly on host (`cd frontend && npm run dev`) at http://localhost:3000. Backend API: http://localhost:8001.
 
 ## How this file is organized
 - `AGENTS.md` (this file) is the **global** source of truth: it applies to almost every change.
