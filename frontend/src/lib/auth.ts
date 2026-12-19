@@ -6,6 +6,8 @@ export type User = {
   email: string;
   username?: string | null;
   phone?: string | null;
+  role?: 'super_admin' | 'user' | string;
+  created_at?: string;
 };
 
 type UserResponse = { user: User };

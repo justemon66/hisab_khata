@@ -20,7 +20,8 @@ class OwnerSeeder extends Seeder
                 'name' => 'Owner',
                 'username' => 'owner',
                 'phone' => '01700000000',
-                'password' => Hash::make('password'),
+                'role' => 'super_admin',
+                'password' => 'password',
                 'email_verified_at' => now(),
             ]
         );

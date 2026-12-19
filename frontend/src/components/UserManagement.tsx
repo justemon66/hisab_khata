@@ -1,0 +1,236 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { getErrorMessage } from "@/lib/api";
+import type { User } from "@/lib/auth";
+import { createUser, deleteUser, listUsers, updateUser, type UserPayload } from "@/lib/users";
+
+type FormState = {
+  name: string;
+  username: string;
+  phone: string;
+  email: string;
+  role: "super_admin" | "user";
+  password: string;
+};
+
+const emptyForm: FormState = {
+  name: "",
+  username: "",
+  phone: "",
+  email: "",
+  role: "user",
+  password: "",
+};
+
+function toPayload(form: FormState): UserPayload {
+  return {
+    name: form.name.trim(),
+    username: form.username.trim(),
+    phone: form.phone.trim(),
+    email: form.email.trim(),
+    role: form.role,
+    password: form.password,
+  };
+}
+
+export function UserManagement({ currentUser }: { currentUser: User }) {
+  const [users, setUsers] = useState<User[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [form, setForm] = useState<FormState>(emptyForm);
+  const [editingId, setEditingId] = useState<number | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      try {
+        const data = await listUsers();
+        if (active) setUsers(data);
+      } catch (err) {
+        if (active) setError(getErrorMessage(err, "Could not load users."));
+      } finally {
+        if (active) setLoading(false);
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  function startEdit(user: User) {
+    setEditingId(user.id);
+    setNotice(null);
+    setError(null);
+    setForm({
+      name: user.name || "",
+      username: user.username || "",
+      phone: user.phone || "",
+      email: user.email || "",
+      role: (user.role === "super_admin" ? "super_admin" : "user"),
+      password: "",
+    });
+  }
+
+  function resetForm() {
+    setEditingId(null);
+    setForm(emptyForm);
+  }
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setSaving(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const payload = toPayload(form);
+      if (editingId) {
+        const updated = await updateUser(editingId, payload);
+        setUsers((prev) => prev.map((u) => (u.id === editingId ? updated : u)));
+        setNotice("User updated successfully.");
+      } else {
+        const created = await createUser(payload);
+        setUsers((prev) => [created, ...prev]);
+        setNotice("User created successfully.");
+      }
+      resetForm();
+    } catch (err) {
+      setError(getErrorMessage(err, "Could not save user."));
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function onDelete(user: User) {
+    if (!confirm(`Delete ${user.name}? This cannot be undone.`)) return;
+    setError(null);
+    setNotice(null);
+    try {
+      await deleteUser(user.id);
+      setUsers((prev) => prev.filter((u) => u.id !== user.id));
+      if (editingId === user.id) resetForm();
+      setNotice("User deleted.");
+    } catch (err) {
+      setError(getErrorMessage(err, "Could not delete user."));
+    }
+  }
+
+  return (
+    <div className="grid gap-6 xl:grid-cols-[420px_1fr]">
+      <section className="card-surface p-5 sm:p-6">
+        <div className="mb-5 flex items-start justify-between gap-4">
+          <div>
+            <p className="text-sm font-semibold text-[#8fd8ad]">{editingId ? "Edit user" : "New user"}</p>
+            <h2 className="mt-2 text-xl font-bold text-[#f0f2f5]">{editingId ? "Update account" : "Create account"}</h2>
+            <p className="mt-2 text-sm leading-6 text-[#9aa1b1]">
+              {editingId ? "Change details or set a new password." : "Add a new user and assign a role."}
+            </p>
+          </div>
+          {editingId ? (
+            <button type="button" className="btn-secondary" onClick={resetForm} disabled={saving}>Cancel</button>
+          ) : null}
+        </div>
+
+        <form onSubmit={onSubmit} className="space-y-4">
+          <div>
+            <label className="label" htmlFor="name">Full name</label>
+            <input id="name" className="input-field" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required disabled={saving} />
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label className="label" htmlFor="username">Username</label>
+              <input id="username" className="input-field" value={form.username} onChange={(e) => setForm({ ...form, username: e.target.value })} disabled={saving} placeholder="optional" />
+            </div>
+            <div>
+              <label className="label" htmlFor="phone">Phone</label>
+              <input id="phone" className="input-field" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} disabled={saving} placeholder="optional" />
+            </div>
+          </div>
+          <div>
+            <label className="label" htmlFor="email">Email</label>
+            <input id="email" type="email" className="input-field" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required disabled={saving} />
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label className="label" htmlFor="role">Role</label>
+              <select id="role" className="input-field" value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value as FormState["role"] })} disabled={saving}>
+                <option value="user">User</option>
+                <option value="super_admin">Super admin</option>
+              </select>
+            </div>
+            <div>
+              <label className="label" htmlFor="password">{editingId ? "New password" : "Password"}</label>
+              <input id="password" type="password" className="input-field" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} required={!editingId} minLength={8} disabled={saving} placeholder={editingId ? "Leave blank to keep" : "Min 8 characters"} />
+            </div>
+          </div>
+
+          {error ? <p className="field-error" role="alert">{error}</p> : null}
+          {notice ? <p className="field-success" role="status">{notice}</p> : null}
+
+          <button type="submit" className="btn-primary w-full" disabled={saving}>
+            {saving ? "Saving..." : editingId ? "Update user" : "Create user"}
+          </button>
+        </form>
+      </section>
+
+      <section className="card-surface overflow-hidden">
+        <div className="flex items-center justify-between gap-4 border-b border-[#2d2f33] px-5 py-4 sm:px-6">
+          <div>
+            <h2 className="text-lg font-bold text-[#f0f2f5]">Users</h2>
+            <p className="mt-1 text-sm text-[#9aa1b1]">Manage who can access Hisab Khata.</p>
+          </div>
+          <span className="rounded-full bg-[#1f2126] px-3 py-1 text-xs font-semibold text-[#9aa1b1]">{users.length} users</span>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="min-w-full text-left text-sm">
+            <thead className="bg-[#25272c] text-[#9aa1b1]">
+              <tr>
+                <th className="px-5 py-3 font-semibold sm:px-6">Name</th>
+                <th className="px-5 py-3 font-semibold sm:px-6">Login</th>
+                <th className="px-5 py-3 font-semibold sm:px-6">Role</th>
+                <th className="px-5 py-3 font-semibold sm:px-6">Actions</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#2d2f33]">
+              {loading ? (
+                <tr><td colSpan={4} className="px-5 py-10 text-center text-[#9aa1b1] sm:px-6">Loading users...</td></tr>
+              ) : users.length === 0 ? (
+                <tr><td colSpan={4} className="px-5 py-10 text-center text-[#9aa1b1] sm:px-6">No users found.</td></tr>
+              ) : (
+                users.map((user) => (
+                  <tr key={user.id} className="align-top">
+                    <td className="px-5 py-4 sm:px-6">
+                      <p className="font-semibold text-[#f0f2f5]">{user.name}</p>
+                      <p className="mt-1 text-xs text-[#8f97a5]">{user.email}</p>
+                    </td>
+                    <td className="px-5 py-4 text-[#cfd5df] sm:px-6">
+                      <p>{user.username || <span className="text-[#7a808b]">No username</span>}</p>
+                      <p className="mt-1 text-xs text-[#8f97a5]">{user.phone || "No phone"}</p>
+                    </td>
+                    <td className="px-5 py-4 sm:px-6">
+                      <span className={["inline-flex rounded-full px-2.5 py-1 text-xs font-semibold", user.role === "super_admin" ? "bg-[rgba(0,178,75,0.14)] text-[#7de3a7]" : "bg-[#25272c] text-[#cfd5df]"].join(" ")}>
+                        {user.role === "super_admin" ? "Super admin" : "User"}
+                      </span>
+                      {currentUser.id === user.id ? <p className="mt-2 text-xs text-[#8f97a5]">You</p> : null}
+                    </td>
+                    <td className="px-5 py-4 sm:px-6">
+                      <div className="flex flex-wrap gap-2">
+                        <button type="button" className="btn-secondary" onClick={() => startEdit(user)}>Edit</button>
+                        <button type="button" className="btn-secondary" onClick={() => onDelete(user)} disabled={currentUser.id === user.id}>
+                          Delete
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  );
+}
